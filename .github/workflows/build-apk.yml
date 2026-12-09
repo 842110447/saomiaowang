@@ -19,13 +19,15 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK (platform 35)
-        uses: android-actions/setup-android@v3
-
+      # ubuntu-latest 已预装 Android SDK 与 sdkmanager；不要再调用
+      # android-actions/setup-android@v3 —— 它内部的 `sdkmanager tools` 会因
+      # Google 下架旧 tools 包而失败（Failed to find package 'tools'）。
       - name: Install Android platform & build-tools
         run: |
+          yes | sdkmanager --licenses > /dev/null || true
           sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
-          yes | sdkmanager --licenses || true
+          echo "ANDROID_HOME=${ANDROID_HOME:-/usr/local/lib/android/sdk}" >> $GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}" >> $GITHUB_ENV
 
       - name: Cache Gradle dependencies
         uses: actions/cache@v4
