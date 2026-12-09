@@ -1,0 +1,66 @@
+<resources>
+    <string name="app_name">ScanMaster 扫描大师</string>
+
+    <!-- 导航 / 通用 -->
+    <string name="nav_scan">扫描</string>
+    <string name="nav_documents">文档</string>
+    <string name="nav_settings">设置</string>
+    <string name="ok">确定</string>
+    <string name="cancel">取消</string>
+    <string name="save">保存</string>
+    <string name="delete">删除</string>
+    <string name="share">分享</string>
+    <string name="back">返回</string>
+
+    <!-- 相机 -->
+    <string name="hint_scan">将文档放入框内，自动识别边框</string>
+    <string name="btn_shutter">拍照</string>
+    <string name="btn_gallery">相册导入</string>
+    <string name="btn_batch_mode">连拍模式：关</string>
+    <string name="btn_batch_mode_on">连拍模式：开</string>
+    <string name="btn_next">下一步</string>
+    <string name="btn_done">完成</string>
+    <string name="camera_permission_denied">需要相机权限才能扫描</string>
+
+    <!-- 增强预览 -->
+    <string name="label_enhance_mode">文档模式</string>
+    <string name="mode_original">原图</string>
+    <string name="mode_gray">灰度</string>
+    <string name="mode_bw">黑白增强</string>
+    <string name="mode_remove_shadow">去阴影</string>
+    <string name="mode_brighten">增亮</string>
+    <string name="mode_clean">去褶皱污渍</string>
+    <string name="label_brightness">亮度</string>
+    <string name="label_contrast">对比度</string>
+    <string name="label_saturation">饱和度</string>
+    <string name="btn_ocr">OCR 识别</string>
+    <string name="btn_add_page">添加下一页</string>
+
+    <!-- OCR -->
+    <string name="ocr_title">识别结果</string>
+    <string name="ocr_empty">未识别到文字</string>
+    <string name="ocr_copy">复制</string>
+    <string name="ocr_search">搜索</string>
+    <string name="ocr_save_txt">保存为 TXT</string>
+    <string name="ocr_hint_search">输入关键词搜索…</string>
+    <string name="ocr_copied">已复制到剪贴板</string>
+
+    <!-- 文档管理 -->
+    <string name="doc_new">新建文档</string>
+    <string name="doc_name_hint">文档名称</string>
+    <string name="doc_rename">重命名</string>
+    <string name="doc_page_count">%1$d 页</string>
+    <string name="doc_add_page">新增页</string>
+    <string name="doc_rotate">旋转</string>
+    <string name="doc_move_up">上移</string>
+    <string name="doc_move_down">下移</string>
+    <string name="doc_delete_page">删除页</string>
+
+    <!-- 导出 -->
+    <string name="export_title">导出</string>
+    <string name="export_pdf">导出 PDF</string>
+    <string name="export_image">导出图片</string>
+    <string name="export_quality">压缩质量：%1$d%%</string>
+    <string name="export_saved">已保存到：%1$s</string>
+    <string name="export_share">分享到…</string>
+</resources>

@@ -1,0 +1,83 @@
+name: Build ScanMaster APK
+
+# 触发方式：push 任意分支、手动点击 Run workflow
+on:
+  push:
+    branches: [ "**" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK (platform 35)
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android platform & build-tools
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+          yes | sdkmanager --licenses || true
+
+      - name: Cache Gradle dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle.kts', '**/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
+
+      # 工程未附带 gradle-wrapper.jar，直接下载 Gradle 8.7 发行版
+      - name: Download Gradle 8.7
+        run: |
+          curl -sSL --retry 3 -o $RUNNER_TEMP/gradle.zip \
+            https://services.gradle.org/distributions/gradle-8.7-bin.zip
+          unzip -q $RUNNER_TEMP/gradle.zip -d $RUNNER_TEMP/gradle
+          echo "$RUNNER_TEMP/gradle/gradle-8.7/bin" >> $GITHUB_PATH
+
+      # OpenCV Android SDK 不在 Maven Central，从 JitPack 下载 AAR（含 org.opencv 类与 libopencv_java4.so）
+      - name: Fetch OpenCV AAR
+        run: |
+          mkdir -p app/libs
+          curl -sSL --retry 3 -o app/libs/opencv-android.aar \
+            https://jitpack.io/com/github/ars-nomura/opencv-android/4.9.0/opencv-android-4.9.0.aar
+          # 两个 AAR 都带 libc++_shared.so，AGP 会报重复文件错误。
+          # 移除 OpenCV 的版本，保留 PaddleOCR 自带的版本（其 so 对该版本更敏感）。
+          rm -rf /tmp/opencv-aar && mkdir -p /tmp/opencv-aar && cd /tmp/opencv-aar
+          unzip -q "$GITHUB_WORKSPACE/app/libs/opencv-android.aar"
+          rm -f jni/*/libc++_shared.so
+          zip -qr "$GITHUB_WORKSPACE/app/libs/opencv-android.aar" *
+          ls -lh "$GITHUB_WORKSPACE/app/libs/opencv-android.aar"
+
+      # PaddleOCR Lite 模型（训练好的开源模型，非本项目训练）
+      - name: Fetch PaddleOCR models & dictionary
+        run: |
+          mkdir -p app/src/main/assets/models/ch_PP-OCRv2
+          mkdir -p app/src/main/assets/labels
+          BASE="https://raw.githubusercontent.com/equationl/paddleocr4android/master/app/src/main/assets/models/ch_PP-OCRv2"
+          curl -sSL --retry 3 -o app/src/main/assets/models/ch_PP-OCRv2/det_db.nb  "$BASE/det_db.nb"
+          curl -sSL --retry 3 -o app/src/main/assets/models/ch_PP-OCRv2/rec_crnn.nb "$BASE/rec_crnn.nb"
+          curl -sSL --retry 3 -o app/src/main/assets/models/ch_PP-OCRv2/cls.nb   "$BASE/cls.nb"
+          curl -sSL --retry 3 -o app/src/main/assets/labels/ppocr_keys_v1.txt \
+            https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/release/2.5/ppocr/utils/ppocr_keys_v1.txt
+          ls -lh app/src/main/assets/models/ch_PP-OCRv2 app/src/main/assets/labels
+
+      - name: Build debug APK
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ScanMaster-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 30

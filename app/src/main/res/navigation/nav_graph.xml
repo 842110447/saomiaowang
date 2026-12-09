@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/cameraScanFragment">
+
+    <fragment
+        android:id="@+id/cameraScanFragment"
+        android:name="com.scanmaster.app.camera.CameraScanFragment"
+        android:label="@string/nav_scan">
+        <action
+            android:id="@+id/action_scan_to_preview"
+            app:destination="@id/previewFragment" />
+        <action
+            android:id="@+id/action_scan_to_doc_list"
+            app:destination="@id/documentListFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/previewFragment"
+        android:name="com.scanmaster.app.ui.PreviewFragment"
+        android:label="@string/label_enhance_mode">
+        <action
+            android:id="@+id/action_preview_to_ocr"
+            app:destination="@id/ocrResultFragment" />
+        <action
+            android:id="@+id/action_preview_to_detail"
+            app:destination="@id/documentDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/ocrResultFragment"
+        android:name="com.scanmaster.app.ui.OcrResultFragment"
+        android:label="@string/ocr_title" />
+
+    <fragment
+        android:id="@+id/documentListFragment"
+        android:name="com.scanmaster.app.ui.DocumentListFragment"
+        android:label="@string/nav_documents">
+        <action
+            android:id="@+id/action_doc_list_to_detail"
+            app:destination="@id/documentDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/documentDetailFragment"
+        android:name="com.scanmaster.app.ui.DocumentDetailFragment"
+        android:label="@string/doc_page_count">
+        <argument
+            android:name="documentId"
+            app:argType="long" />
+        <action
+            android:id="@+id/action_detail_to_ocr"
+            app:destination="@id/ocrResultFragment" />
+    </fragment>
+</navigation>

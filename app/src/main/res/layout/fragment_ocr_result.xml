@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/tvInfo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/gray_700"
+        android:textSize="12sp"
+        android:paddingBottom="8dp" />
+
+    <EditText
+        android:id="@+id/editText"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#FFF5F5F5"
+        android:gravity="top"
+        android:hint="@string/ocr_empty"
+        android:inputType="textMultiLine"
+        android:padding="12dp"
+        android:textSize="16sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingTop="8dp">
+
+        <EditText
+            android:id="@+id/editSearch"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="2"
+            android:hint="@string/ocr_hint_search"
+            android:inputType="text"
+            android:maxLines="1" />
+
+        <Button android:id="@+id/btnSearch" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/ocr_search" android:textSize="12sp" />
+        <Button android:id="@+id/btnCopy" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/ocr_copy" android:textSize="12sp" />
+        <Button android:id="@+id/btnSaveTxt" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/ocr_save_txt" android:textSize="12sp" />
+    </LinearLayout>
+</LinearLayout>

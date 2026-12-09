@@ -1,0 +1,33 @@
+# Gradle
+.gradle/
+build/
+*/build/
+gradle/wrapper/gradle-wrapper.jar
+
+# Android / IDE
+local.properties
+.idea/
+*.iml
+*.ipr
+*.iws
+.externalNativeBuild/
+.cxx/
+captures/
+
+# 本地二进制依赖（由 CI 工作流下载，不入库）
+*.aar
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+app/libs/
+app/src/main/assets/models/
+app/src/main/assets/labels/
+
+# 产物
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# 系统
+.DS_Store
+Thumbs.db

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- App 内部 files 目录：放处理中的图片、PDF、TXT -->
+    <files-path name="internal_files" path="." />
+    <!-- App 内部 cache 目录：分享临时文件 -->
+    <cache-path name="internal_cache" path="." />
+    <!-- 外部 files 目录 -->
+    <external-files-path name="external_files" path="." />
+</paths>

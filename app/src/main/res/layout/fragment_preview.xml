@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFEEEEEE">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ImageView
+            android:id="@+id/imageView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:adjustViewBounds="true"
+            android:scaleType="fitCenter"
+            android:background="@color/black" />
+
+        <TextView
+            android:id="@+id/tvPageIndicator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="8dp"
+            android:background="@color/scan_scrim"
+            android:padding="6dp"
+            android:textColor="@color/white"
+            android:textSize="14sp" />
+    </FrameLayout>
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="8dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button android:id="@+id/btnModeOriginal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/mode_original" android:textSize="12sp" />
+            <Button android:id="@+id/btnModeGray" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/mode_gray" android:textSize="12sp" />
+            <Button android:id="@+id/btnModeBw" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/mode_bw" android:textSize="12sp" />
+            <Button android:id="@+id/btnModeShadow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/mode_remove_shadow" android:textSize="12sp" />
+            <Button android:id="@+id/btnModeBrighten" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/mode_brighten" android:textSize="12sp" />
+            <Button android:id="@+id/btnModeClean" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/mode_clean" android:textSize="12sp" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_brightness" android:textSize="12sp" />
+        <SeekBar android:id="@+id/seekBrightness" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="200" android:progress="100" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_contrast" android:textSize="12sp" />
+        <SeekBar android:id="@+id/seekContrast" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="200" android:progress="100" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_saturation" android:textSize="12sp" />
+        <SeekBar android:id="@+id/seekSaturation" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="200" android:progress="100" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
+        <Button android:id="@+id/btnOcr" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/btn_ocr" android:textSize="12sp" />
+        <Button android:id="@+id/btnAddPage" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/btn_add_page" android:textSize="12sp" />
+        <Button android:id="@+id/btnSaveDoc" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/save" android:textSize="12sp" />
+        <Button android:id="@+id/btnExport" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/export_title" android:textSize="12sp" />
+    </LinearLayout>
+</LinearLayout>
