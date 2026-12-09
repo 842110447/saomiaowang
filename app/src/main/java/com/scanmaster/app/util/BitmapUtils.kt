@@ -6,6 +6,7 @@ import android.graphics.Matrix
 import androidx.exifinterface.media.ExifInterface
 import org.opencv.core.CvType
 import org.opencv.core.Mat
+import org.opencv.core.MatOfInt
 import org.opencv.imgcodecs.Imgcodecs
 import org.opencv.imgproc.Imgproc
 import java.io.File
@@ -104,7 +105,11 @@ object BitmapUtils {
 
     /** OpenCV 落盘（用于增强结果） */
     fun writeMat(mat: Mat, file: File, quality: Int = 92) {
-        val params = intArrayOf(Imgcodecs.IMWRITE_JPEG_QUALITY, quality)
-        Imgcodecs.imwrite(file.absolutePath, mat, params)
+        val params = MatOfInt(Imgcodecs.IMWRITE_JPEG_QUALITY, quality)
+        try {
+            Imgcodecs.imwrite(file.absolutePath, mat, params)
+        } finally {
+            params.release()
+        }
     }
 }

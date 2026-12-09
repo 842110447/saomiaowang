@@ -127,7 +127,10 @@ object ImageEnhancer {
 
         if (adjust.contrast != 1f || adjust.brightness != 0f) {
             val tmp = Mat()
-            Core.convertScaleAbs(current, tmp, adjust.contrast, adjust.brightness)
+            Core.convertScaleAbs(
+                current, tmp,
+                adjust.contrast.toDouble(), adjust.brightness.toDouble()
+            )
             if (ownedByUs) current.release()
             current = tmp
             ownedByUs = true

@@ -8,6 +8,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.scanmaster.app.R
 import com.scanmaster.app.databinding.FragmentDocumentDetailBinding
 import com.scanmaster.app.document.DocumentRepository
 import com.scanmaster.app.document.ScanPageEntity
@@ -50,7 +51,10 @@ class DocumentDetailFragment : Fragment(R.layout.fragment_document_detail) {
         })
         binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerView.adapter = adapter
-        repository.pagesOf(docId).observe(viewLifecycleOwner) { adapter.submitList(it) }
+        // Room DAO 返回 Flow，不是 LiveData：用 lifecycleScope 收集
+        viewLifecycleOwner.lifecycleScope.launch {
+            repository.pagesOf(docId).collect { adapter.submitList(it) }
+        }
 
         binding.btnAddPage.setOnClickListener {
             vm.clearSession()

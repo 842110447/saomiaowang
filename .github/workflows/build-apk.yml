@@ -67,6 +67,8 @@ jobs:
           rm -rf /tmp/opencv-aar && mkdir -p /tmp/opencv-aar && cd /tmp/opencv-aar
           unzip -q "$GITHUB_WORKSPACE/app/libs/opencv-android.aar"
           rm -f jni/*/libc++_shared.so
+          # 必须先删掉原包：zip 对已存在的包是「更新」语义，不会移除已删除的条目
+          rm -f "$GITHUB_WORKSPACE/app/libs/opencv-android.aar"
           zip -qr "$GITHUB_WORKSPACE/app/libs/opencv-android.aar" *
           ls -lh "$GITHUB_WORKSPACE/app/libs/opencv-android.aar"
 

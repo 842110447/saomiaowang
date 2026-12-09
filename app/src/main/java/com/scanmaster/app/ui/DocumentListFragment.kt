@@ -33,7 +33,10 @@ class DocumentListFragment : Fragment(R.layout.fragment_document_list) {
         binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerView.adapter = adapter
 
-        repository.allDocuments().observe(viewLifecycleOwner) { adapter.submitList(it) }
+        // Room DAO 返回 Flow，不是 LiveData：用 lifecycleScope 收集
+        viewLifecycleOwner.lifecycleScope.launch {
+            repository.allDocuments().collect { adapter.submitList(it) }
+        }
 
         binding.fabNew.setOnClickListener { showNewDialog() }
     }

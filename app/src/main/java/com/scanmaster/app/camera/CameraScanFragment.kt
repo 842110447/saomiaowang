@@ -219,8 +219,9 @@ class CameraScanFragment : Fragment(R.layout.fragment_camera_scan) {
         val analysisW = binding.quadView.imageWidth
         val analysisH = binding.quadView.imageHeight
 
+        val options = ImageCapture.OutputFileOptions.Builder(file).build()
         imageCapture.takePicture(
-            file,
+            options,
             ContextCompat.getMainExecutor(requireContext()),
             object : ImageCapture.OnImageSavedCallback {
                 override fun onImageSaved(result: ImageCapture.OutputFileResults) {
@@ -254,8 +255,9 @@ class CameraScanFragment : Fragment(R.layout.fragment_camera_scan) {
         val plane = planes[0]
         val buffer = plane.buffer
         buffer.rewind()
-        val w = plane.width
-        val h = plane.height
+        // PlaneProxy 没有 width/height，取 ImageProxy 整体尺寸
+        val w = width
+        val h = height
         val rowStride = plane.rowStride
         val pixelStride = plane.pixelStride
         val bytes = ByteArray(w * h)

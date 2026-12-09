@@ -82,7 +82,7 @@ object DocumentDetector {
             }
 
             return best?.let { pts ->
-                val inv = 1.0 / scale
+                val inv = (1.0 / scale).toFloat()
                 Quadrilateral(
                     PointF(pts[0].x.toFloat() * inv, pts[0].y.toFloat() * inv),
                     PointF(pts[1].x.toFloat() * inv, pts[1].y.toFloat() * inv),
